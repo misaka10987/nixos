@@ -172,6 +172,7 @@
     bat
     gitui
     llvmPackages_22.clangUseLLVM
+    onlyoffice-desktopeditors
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
