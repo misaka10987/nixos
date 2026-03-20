@@ -163,10 +163,12 @@
     appimage-run
     firejail
     graalvmPackages.graalvm-ce
+    kdePackages.filelight
     kdePackages.krunner
     kdePackages.kcalc
-    haruna
+    kdePackages.partitionmanager
     kdePackages.yakuake
+    haruna
     bat
     gitui
   ];
