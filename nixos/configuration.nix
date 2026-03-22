@@ -173,6 +173,7 @@
     gitui
     llvmPackages_22.clangUseLLVM
     onlyoffice-desktopeditors
+    obsidian
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
