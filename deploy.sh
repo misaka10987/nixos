@@ -3,7 +3,7 @@ set -eu
 set -o pipefail
 
 if ! git diff --quiet || ! git diff --cached --quiet; then
-  echo "Unclean git workspace"
+  echo "warning: unclean git workspace"
   exit 1
 fi
 
