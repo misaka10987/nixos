@@ -174,6 +174,7 @@
     llvmPackages_22.clangUseLLVM
     onlyoffice-desktopeditors
     obsidian
+    steam-run
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
