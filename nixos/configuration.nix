@@ -126,27 +126,31 @@
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
+    # editor
     helix
+
+    # console
+    alacritty
+    fish
+    nushell
+    carapace
+    starship
+
+    bubblewrap
     wget
     git
     libinput
     cargo
-    fish
-    nushell
-    alacritty
     bun
     uv
     sbctl
     dmidecode
     proxychains-ng
     firefox-devedition
-    starship
     home-manager
     vscodium
     fastfetch
     bottom
-    appimage-run
-    firejail
     graalvmPackages.graalvm-ce
     kdePackages.filelight
     kdePackages.krunner
@@ -159,7 +163,6 @@
     llvmPackages_22.clangUseLLVM
     onlyoffice-desktopeditors
     obsidian
-    steam-run
     (marktext.overrideAttrs (old : { nativeBuildInputs = (old.nativeBuildInputs or []) ++ [node-gyp]; }))
   ];
 
