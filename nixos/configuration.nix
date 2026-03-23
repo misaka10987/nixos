@@ -109,17 +109,6 @@
     ModelPressurePad=1
   '';
 
-  environment.etc."xdg/user-dirs.defaults".text = ''
-    DESKTOP=desktop
-    DOWNLOAD=download
-    TEMPLATES=template
-    PUBLICSHARE=public
-    DOCUMENTS=document
-    MUSIC=music
-    PICTURES=picture
-    VIDEOS=video
-  '';
-
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.jks = {
     isNormalUser = true;
