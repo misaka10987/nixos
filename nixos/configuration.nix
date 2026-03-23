@@ -136,34 +136,39 @@
     carapace
     starship
 
-    bubblewrap
-    wget
+    # development
     git
-    libinput
+    gitui
+    llvmPackages_22.clangUseLLVM
+    graalvmPackages.graalvm-ce # jdk
     cargo
     bun
     uv
-    sbctl
-    dmidecode
-    proxychains-ng
-    firefox-devedition
-    home-manager
     vscodium
-    fastfetch
-    bottom
-    graalvmPackages.graalvm-ce
+
+    # desktop
+    firefox-devedition
     kdePackages.filelight
     kdePackages.krunner
     kdePackages.kcalc
     kdePackages.partitionmanager
     kdePackages.yakuake
     haruna
-    bat
-    gitui
-    llvmPackages_22.clangUseLLVM
-    onlyoffice-desktopeditors
-    obsidian
     (marktext.overrideAttrs (old : { nativeBuildInputs = (old.nativeBuildInputs or []) ++ [node-gyp]; }))
+    obsidian
+    onlyoffice-desktopeditors
+
+    # util
+    bubblewrap
+    wget
+    libinput
+    sbctl
+    dmidecode
+    proxychains-ng
+    home-manager
+    fastfetch
+    bottom
+    bat
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
