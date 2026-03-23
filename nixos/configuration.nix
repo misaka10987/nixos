@@ -114,9 +114,9 @@
     isNormalUser = true;
     description = "Jiankun Su";
     extraGroups = [ "networkmanager" "wheel" ]; # Enable ‘sudo’ for the user.
-    packages = with pkgs; [
-      kdePackages.kate
-    ];
+#     packages = with pkgs; [
+#
+#     ];
   };
 
   programs.kdeconnect.enable = true;
@@ -148,6 +148,7 @@
 
     # desktop
     firefox-devedition
+    kdePackages.kate
     kdePackages.filelight
     kdePackages.krunner
     kdePackages.kcalc
