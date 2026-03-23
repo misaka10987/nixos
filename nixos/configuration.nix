@@ -176,6 +176,7 @@
     onlyoffice-desktopeditors
     obsidian
     steam-run
+    (marktext.overrideAttrs (old : { nativeBuildInputs = (old.nativeBuildInputs or []) ++ [node-gyp]; }))
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
