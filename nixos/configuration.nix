@@ -155,7 +155,8 @@
     proxychains-ng
     firefox-devedition
     starship
-    (cataclysm-dda.override { tiles = false; })
+    cataclysmDDA.stable.curses
+#     (cataclysm-dda.override { tiles = false; })
     home-manager
     vscodium
     fastfetch
