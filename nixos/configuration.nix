@@ -158,6 +158,7 @@
     (marktext.overrideAttrs (old : { nativeBuildInputs = (old.nativeBuildInputs or []) ++ [node-gyp]; }))
     obsidian
     onlyoffice-desktopeditors
+    libnotify
 
     # util
     bubblewrap
@@ -170,6 +171,9 @@
     fastfetch
     bottom
     bat
+
+    qq
+    wechat
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
