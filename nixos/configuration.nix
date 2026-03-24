@@ -7,6 +7,7 @@
 {
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.settings.substituters = [ "https://mirror.nju.edu.cn/nix-channels/store" ];
+  nixpkgs.config.allowUnfree = true;
 
   imports =
     [ # Include the results of the hardware scan.
@@ -121,8 +122,6 @@
 
   programs.kdeconnect.enable = true;
 
-  nixpkgs.config.allowUnfree = true;
-
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
@@ -171,9 +170,6 @@
     fastfetch
     bottom
     bat
-
-    qq
-    wechat
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
