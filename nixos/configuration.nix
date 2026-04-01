@@ -53,6 +53,8 @@
   # Enable the X11 windowing system.
   services.xserver.enable = false;
 
+  services.thermald.enable = true;
+
   services.displayManager.sddm.enable = true;
   services.desktopManager.plasma6.enable = true;
 
