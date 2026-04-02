@@ -159,7 +159,6 @@
     kdePackages.yakuake
     haruna
     (marktext.overrideAttrs (old : { nativeBuildInputs = (old.nativeBuildInputs or []) ++ [node-gyp]; }))
-    obsidian
     onlyoffice-desktopeditors
     libnotify
 
