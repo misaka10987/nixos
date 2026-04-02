@@ -175,6 +175,7 @@
     fastfetch
     bottom
     bat
+    systemctl-tui
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
