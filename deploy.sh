@@ -7,5 +7,5 @@ if ! git diff --quiet || ! git diff --cached --quiet; then
 fi
 
 mkdir -p /etc/nixos/
+rm -rf /etc/nixos/*
 cp ./nixos/* /etc/nixos/
-nixos-rebuild switch
