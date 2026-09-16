@@ -2,17 +2,24 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, lib, pkgs, ... }:
-
 {
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+{
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   nix.settings.substituters = [ "https://mirror.nju.edu.cn/nix-channels/store" ];
   nixpkgs.config.allowUnfree = true;
 
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+  ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
@@ -29,7 +36,10 @@
   fileSystems = {
     "/".options = [ "compress=zstd" ];
     "/home".options = [ "compress=zstd" ];
-    "/nix".options = [ "compress=zstd" "noatime" ];
+    "/nix".options = [
+      "compress=zstd"
+      "noatime"
+    ];
   };
 
   networking.hostName = "orion"; # Define your hostname.
@@ -66,7 +76,7 @@
   environment.plasma6.excludePackages = with pkgs.kdePackages; [
     discover
   ];
-  
+
   hardware.bluetooth.enable = true;
 
   # Configure keymap in X11
@@ -101,7 +111,7 @@
   #   pulse.enable = true;
   # };
   services.pulseaudio.enable = false;
-#   services.rtkit.enable = true;
+  #   services.rtkit.enable = true;
   services.pipewire = {
     enable = true;
     alsa.enable = true;
@@ -114,10 +124,13 @@
   users.users.jks = {
     isNormalUser = true;
     description = "Jiankun Su";
-    extraGroups = [ "networkmanager" "wheel" ]; # Enable ‘sudo’ for the user.
-#     packages = with pkgs; [
-#
-#     ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ]; # Enable ‘sudo’ for the user.
+    #     packages = with pkgs; [
+    #
+    #     ];
   };
 
   programs.kdeconnect.enable = true;
@@ -162,7 +175,9 @@
     kdePackages.partitionmanager
     kdePackages.yakuake
     haruna
-    (marktext.overrideAttrs (old : { nativeBuildInputs = (old.nativeBuildInputs or []) ++ [node-gyp]; }))
+    (marktext.overrideAttrs (old: {
+      nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ node-gyp ];
+    }))
     onlyoffice-desktopeditors
     libnotify
 
@@ -224,4 +239,3 @@
   system.stateVersion = "25.11"; # Did you read the comment?
 
 }
-

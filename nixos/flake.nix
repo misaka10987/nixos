@@ -2,7 +2,7 @@
   description = "A very basic flake";
 
   inputs = {
-#     nixpkgs.url = "git+https://mirrors.tuna.tsinghua.edu.cn/git/nixpkgs.git?ref=nixos-unstable&shallow=1";
+    #     nixpkgs.url = "git+https://mirrors.tuna.tsinghua.edu.cn/git/nixpkgs.git?ref=nixos-unstable&shallow=1";
     nixpkgs.url = "git+https://mirrors.nju.edu.cn/git/nixpkgs.git?ref=nixos-unstable&shallow=1";
 
     lanzaboote = {
@@ -11,15 +11,21 @@
     };
   };
 
-  outputs = { self, nixpkgs, lanzaboote }: {
-    nixosConfigurations.orion = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
+  outputs =
+    {
+      self,
+      nixpkgs,
+      lanzaboote,
+    }:
+    {
+      nixosConfigurations.orion = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
 
-      modules = [
-        ./configuration.nix
-        lanzaboote.nixosModules.lanzaboote
+        modules = [
+          ./configuration.nix
+          lanzaboote.nixosModules.lanzaboote
 
-        ({ pkgs, lib, ... }: {
+          ({ pkgs, lib, ... }: {
 
             environment.systemPackages = [
               # For debugging and troubleshooting Secure Boot.
@@ -39,8 +45,8 @@
               enable = true;
               pkiBundle = "/var/lib/sbctl";
             };
-        })
-      ];
+          })
+        ];
+      };
     };
-  };
 }
