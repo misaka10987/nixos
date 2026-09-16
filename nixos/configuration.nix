@@ -158,6 +158,7 @@
 
     # development
     git
+    git-lfs
     gitui
     llvmPackages_22.clangUseLLVM
     graalvmPackages.graalvm-ce # jdk
