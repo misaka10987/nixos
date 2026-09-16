@@ -128,7 +128,14 @@
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
     # editor
-    helix
+    # helix
+    (pkgs.symlinkJoin {
+      name = "helix";
+      paths = [ pkgs.helix ];
+      postBuild = ''
+        ln -s ${pkgs.helix}/bin/hx $out/bin/helix
+      '';
+    })
 
     # console
     alacritty
