@@ -109,12 +109,6 @@
 
   # Enable touchpad support (enabled default in most desktopManager).
   services.libinput.enable = true;
-  environment.etc."libinput/local-overrides.quirks".text = pkgs.lib.mkForce ''
-    [Lenovo ThinkBook 16 G8+ IPH]
-    MatchName=*GXTP5100*
-    MatchUdevType=touchpad
-    ModelPressurePad=1
-  '';
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.jks = {
