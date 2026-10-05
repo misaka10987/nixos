@@ -47,8 +47,10 @@
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
 
+  # not set timezone here so that system admin can override this when travelling
+
   # Set your time zone.
-  time.timeZone = "Europe/London";
+  # time.timeZone = "Etc/UTC";
 
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
