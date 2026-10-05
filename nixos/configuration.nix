@@ -135,6 +135,8 @@
 
   programs.kdeconnect.enable = true;
 
+  programs.thunderbird.enable = true;
+
   programs.firejail.enable = true;
 
   programs.gnupg.agent = {
