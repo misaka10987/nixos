@@ -176,6 +176,7 @@
     bun
     uv
     vscodium
+    biome
 
     # desktop
     firefox-devedition
