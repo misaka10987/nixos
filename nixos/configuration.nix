@@ -187,9 +187,7 @@
     kdePackages.partitionmanager
     kdePackages.yakuake
     haruna
-    (marktext.overrideAttrs (old: {
-      nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ node-gyp ];
-    }))
+    marktext
     onlyoffice-desktopeditors
     libnotify
 
