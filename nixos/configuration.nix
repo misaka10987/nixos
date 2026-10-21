@@ -140,6 +140,16 @@
     #     ];
   };
 
+  programs.firefox = {
+    enable = true;
+    package = pkgs.firefox-devedition;
+  };
+
+  programs.git = {
+    enable = true;
+    lfs.enable = true;
+  };
+
   programs.kdeconnect.enable = true;
 
   programs.thunderbird.enable = true;
@@ -170,8 +180,6 @@
     starship
 
     # development
-    git
-    git-lfs
     gitui
     llvmPackages_22.clangUseLLVM
     graalvmPackages.graalvm-ce # jdk
@@ -182,7 +190,6 @@
     biome
 
     # desktop
-    firefox-devedition
     kdePackages.kate
     kdePackages.filelight
     kdePackages.krunner
