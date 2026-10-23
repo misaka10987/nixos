@@ -12,4 +12,18 @@
   imports = [
     ./kde.nix
   ];
+
+  environment.systemPackages = with pkgs; [
+    # editor
+    # use `pkgs.symlinkJoin` so that `helix` can be called as `helix` instead of `hx`
+    (pkgs.symlinkJoin {
+      name = "helix";
+      paths = [ pkgs.helix ];
+      postBuild = ''
+        ln -s ${pkgs.helix}/bin/hx $out/bin/helix
+      '';
+    })
+
+    home-manager
+  ];
 }

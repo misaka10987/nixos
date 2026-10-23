@@ -148,16 +148,6 @@
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
-    # editor
-    # helix
-    (pkgs.symlinkJoin {
-      name = "helix";
-      paths = [ pkgs.helix ];
-      postBuild = ''
-        ln -s ${pkgs.helix}/bin/hx $out/bin/helix
-      '';
-    })
-
     # console
     alacritty
     nushell
@@ -187,7 +177,6 @@
     sbctl
     dmidecode
     proxychains-ng
-    home-manager
     fastfetch
     bottom
     bat
