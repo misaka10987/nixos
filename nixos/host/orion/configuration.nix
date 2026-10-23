@@ -143,10 +143,8 @@
     libnotify
 
     # util
-    bubblewrap
     wget
     libinput
-    sbctl
     dmidecode
     proxychains-ng
     fastfetch
