@@ -67,20 +67,7 @@
     "zh_CN.UTF-8/UTF-8"
   ];
 
-  # Enable the X11 windowing system.
-  services.xserver.enable = false;
-
   services.thermald.enable = true;
-
-  services.displayManager.sddm.enable = true;
-  services.desktopManager.plasma6.enable = true;
-
-  # disable kmail, akonadi, merkuro, etc.
-  programs.kde-pim.enable = false;
-
-  environment.plasma6.excludePackages = with pkgs.kdePackages; [
-    discover
-  ];
 
   hardware.bluetooth.enable = true;
 
@@ -150,8 +137,6 @@
     lfs.enable = true;
   };
 
-  programs.kdeconnect.enable = true;
-
   programs.thunderbird.enable = true;
 
   programs.firejail.enable = true;
@@ -190,12 +175,6 @@
     biome
 
     # desktop
-    kdePackages.kate
-    kdePackages.filelight
-    kdePackages.krunner
-    kdePackages.kcalc
-    kdePackages.partitionmanager
-    kdePackages.yakuake
     haruna
     marktext
     onlyoffice-desktopeditors

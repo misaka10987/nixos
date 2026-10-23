@@ -9,5 +9,7 @@
   ...
 }:
 {
-  imports = [ ];
+  imports = [
+    ./kde.nix
+  ];
 }
