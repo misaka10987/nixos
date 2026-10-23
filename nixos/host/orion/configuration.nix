@@ -33,6 +33,9 @@
     "fred=on"
   ];
 
+  boot.tmp.useTmpfs = true;
+  boot.tmp.tmpfsSize = 4 * 1024 * 1024 * 1024; # 4GiB
+
   fileSystems = {
     "/".options = [ "compress=zstd" ];
     "/home".options = [ "compress=zstd" ];
