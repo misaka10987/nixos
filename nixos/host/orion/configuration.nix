@@ -95,20 +95,6 @@
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
-  # Enable sound.
-  # services.pulseaudio.enable = true;
-  # OR
-  # services.pipewire = {
-  #   enable = true;
-  #   pulse.enable = true;
-  # };
-  services.pulseaudio.enable = false;
-  #   services.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-  };
-
   services.cloudflare-warp.enable = true;
 
   # Enable touchpad support (enabled default in most desktopManager).
@@ -152,7 +138,6 @@
     biome
 
     # desktop
-    haruna
     marktext
     onlyoffice-desktopeditors
     libnotify

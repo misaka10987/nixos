@@ -12,6 +12,7 @@
   imports = [
     ./user.nix
     ./kde.nix
+    ./media.nix
   ];
 
   environment.systemPackages = with pkgs; [
