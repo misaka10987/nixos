@@ -10,6 +10,7 @@
 }:
 {
   imports = [
+    ./user.nix
     ./kde.nix
   ];
 
