@@ -8,6 +8,6 @@ fi
 
 mkdir -p /etc/nixos/
 rm -rf /etc/nixos/*
-cp ./nixos/* /etc/nixos/
+cp -r ./nixos/* /etc/nixos/
 
 echo "Success"

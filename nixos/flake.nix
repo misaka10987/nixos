@@ -47,6 +47,8 @@
               pkiBundle = "/var/lib/sbctl";
             };
           })
+
+          ./common/configuration.nix
         ];
       };
     };
