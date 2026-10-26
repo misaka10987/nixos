@@ -15,6 +15,9 @@
     ./media.nix
   ];
 
+  # enable sysrq keyboard shortcuts
+  boot.kernel.sysctl."kernel.sysrq" = 1;
+
   environment.systemPackages = with pkgs; [
     # editor
     # use `pkgs.symlinkJoin` so that `helix` can be called as `helix` instead of `hx`
