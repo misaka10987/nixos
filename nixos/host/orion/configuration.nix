@@ -13,7 +13,7 @@
     "nix-command"
     "flakes"
   ];
-  nix.settings.substituters = [ "https://mirror.nju.edu.cn/nix-channels/store" ];
+  # nix.settings.substituters = [ "https://mirror.nju.edu.cn/nix-channels/store" ];
   nixpkgs.config.allowUnfree = true;
 
   imports = [
