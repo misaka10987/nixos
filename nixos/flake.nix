@@ -35,7 +35,7 @@
             ];
 
             #?
-            boot.initrd.systemd.enable = true;
+            # boot.initrd.systemd.enable = true;
 
             # Lanzaboote currently replaces the systemd-boot module.
             # This setting is usually set to true in configuration.nix
