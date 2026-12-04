@@ -149,6 +149,7 @@
     wget
     libinput
     dmidecode
+    openssl
     proxychains-ng
     fastfetch
     bottom
