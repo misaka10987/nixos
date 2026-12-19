@@ -13,6 +13,7 @@
     ./user.nix
     ./kde.nix
     ./media.nix
+    ./network.nix
   ];
 
   # enable sysrq keyboard shortcuts
