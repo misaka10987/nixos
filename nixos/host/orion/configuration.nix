@@ -25,6 +25,9 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  # to save /boot space
+  boot.loader.systemd-boot.configurationLimit = 5;
+
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
