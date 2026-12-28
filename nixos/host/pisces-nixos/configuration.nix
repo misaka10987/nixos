@@ -8,17 +8,12 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
+    ../../common/boot.nix
     ../../common/limit-boot.nix
     ../../common/base.nix
     ../../common/develop.nix
+    ../../common/network.nix
   ];
-
-  # Bootloader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-
-  # Use latest kernel.
-  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   networking.hostName = "pisces-nixos"; # Define your hostname.
   networking.domain = "nixos.pisces";
@@ -104,24 +99,6 @@
     "https://mirrors.ustc.edu.cn/nix-channels/store"
     "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
     "https://cache.nixos.org"
-  ];
-
-  programs.clash-verge = {
-    enable = true;
-
-    group = "wheel";
-
-    tunMode = true;
-
-    autoStart = false;
-
-    serviceMode = true;
-  };
-
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
-  environment.systemPackages = with pkgs; [
-
   ];
 
   programs.kdeconnect.enable = true;
