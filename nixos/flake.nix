@@ -51,5 +51,15 @@
           ./common/configuration.nix
         ];
       };
+
+      nixosConfigurations."pisces-nixos" = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+
+        modules = [
+          ./state-version.nix
+
+          ./host/pisces-nixos/configuration.nix
+        ];
+      };
     };
 }
