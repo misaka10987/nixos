@@ -25,6 +25,8 @@
 
     home-manager
 
+    nixfmt
+
     nushell
     carapace
     starship
