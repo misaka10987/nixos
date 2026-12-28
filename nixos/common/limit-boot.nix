@@ -9,9 +9,7 @@
   ...
 }:
 {
-  imports = [
-
-  ];
+  imports = [ ];
 
   # to save /boot space
   boot.loader.systemd-boot.configurationLimit = 5;
