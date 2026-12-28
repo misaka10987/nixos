@@ -35,7 +35,6 @@
     llvmPackages_22.clangUseLLVM
     cargo
     bun
-    biome
     uv
 
     wget
