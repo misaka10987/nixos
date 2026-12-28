@@ -1,0 +1,47 @@
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+{
+  imports = [];
+
+  programs.git = {
+    enable = true;
+    lfs.enable = true;
+  };
+
+  environment.systemPackages = with pkgs; [
+    # editor
+    # use `pkgs.symlinkJoin` so that `helix` can be called as `helix` instead of `hx`
+    (pkgs.symlinkJoin {
+      name = "helix";
+      paths = [ pkgs.helix ];
+      postBuild = ''
+        ln -s ${pkgs.helix}/bin/hx $out/bin/helix
+      '';
+    })
+
+    home-manager
+
+    nushell
+    carapace
+    starship
+
+    gitui
+    llvmPackages_22.clangUseLLVM
+    cargo
+    bun
+    biome
+    uv
+
+    wget
+    openssl
+    bottom
+    bat
+    systemctl-tui
+
+    fastfetch
+  ];
+}

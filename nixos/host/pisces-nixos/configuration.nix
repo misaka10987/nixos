@@ -9,6 +9,7 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ../../common/limit-boot.nix
+      ../../common/base.nix
     ];
 
   # Bootloader.
