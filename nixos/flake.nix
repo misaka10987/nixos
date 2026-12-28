@@ -18,6 +18,16 @@
       nixpkgs,
       lanzaboote,
     }:
+    let
+      nix-config = { ... }: {
+        nix.settings.experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
+
+        nixpkgs.config.allowUnfree = true;
+      };
+    in
     {
       nixosConfigurations.orion = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
@@ -57,6 +67,8 @@
 
         modules = [
           ./state-version.nix
+
+          nix-config
 
           ./host/pisces-nixos/configuration.nix
         ];

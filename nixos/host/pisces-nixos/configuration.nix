@@ -102,11 +102,6 @@
   # Install firefox.
   programs.firefox.enable = true;
 
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-
   nix.settings.substituters = [
     "https://mirror.nju.edu.cn/nix-channels/store"
     "https://mirror.sjtu.edu.cn/nix-channels/store"
@@ -114,9 +109,6 @@
     "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
     "https://cache.nixos.org"
   ];
-
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
 
   programs.clash-verge = {
     enable = true;
