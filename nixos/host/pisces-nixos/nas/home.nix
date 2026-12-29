@@ -6,5 +6,6 @@
   imports = [
     ./sftpgo.nix
     ./caddy.nix
+    ./cf-tunnel.nix
   ];
 }
