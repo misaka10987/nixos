@@ -38,6 +38,9 @@ in
         "SFTPGO_WEBDAVD__BINDINGS__0__PORT=8081"
         "SFTPGO_FTPD__BINDINGS__0__PORT=0"
 
+        "SFTPGO_HTTPD__WEB_ROOT=/dashboard"
+        "SFTPGO_WEBDAVD__BINDINGS__0__PREFIX=/webdav"
+
         "SFTPGO_HTTPD__TEMPLATES_PATH=${pkgs.sftpgo}/share/sftpgo/templates"
         "SFTPGO_HTTPD__STATIC_FILES_PATH=${pkgs.sftpgo}/share/sftpgo/static"
         "SFTPGO_HTTPD__OPENAPI_PATH=${pkgs.sftpgo}/share/sftpgo/openapi"
