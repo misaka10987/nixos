@@ -5,5 +5,6 @@
 
   imports = [
     ./sftpgo.nix
+    ./caddy.nix
   ];
 }

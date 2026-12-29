@@ -24,7 +24,7 @@
   home-manager.users.nas = ./home.nix;
 
   networking.firewall.allowedTCPPorts = [
-    12022
+    13022
     18080
     18081
   ];
