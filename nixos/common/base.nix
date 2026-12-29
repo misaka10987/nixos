@@ -14,6 +14,12 @@
     lfs.enable = true;
   };
 
+  programs.firejail.enable = true;
+
+  programs.gnupg.agent = {
+    enable = true;
+  };
+
   environment.systemPackages = with pkgs; [
     # editor
     # use `pkgs.symlinkJoin` so that `helix` can be called as `helix` instead of `hx`

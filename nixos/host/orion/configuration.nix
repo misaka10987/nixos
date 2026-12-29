@@ -13,7 +13,9 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ../../common/boot.nix
+    ../../common/limit-boot.nix
     ../../common/base.nix
+    ../../common/develop.nix
     ../../common/user.nix
     ../../common/kde.nix
     ../../common/sound.nix
@@ -22,9 +24,6 @@
 
   # enable sysrq keyboard shortcuts
   boot.kernel.sysctl."kernel.sysrq" = 1;
-
-  # to save /boot space
-  boot.loader.systemd-boot.configurationLimit = 5;
 
   # enable FRED
   boot.kernelParams = [
@@ -101,20 +100,12 @@
   # Enable touchpad support (enabled default in most desktopManager).
   services.libinput.enable = true;
 
-  programs.firejail.enable = true;
-
-  programs.gnupg.agent = {
-    enable = true;
-  };
-
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
     # development
     graalvmPackages.graalvm-ce # jdk
-    vscodium
-    biome
-
+    
     # desktop
     onlyoffice-desktopeditors
 
