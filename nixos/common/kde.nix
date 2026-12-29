@@ -31,5 +31,19 @@
     kdePackages.kcalc
     kdePackages.partitionmanager
     kdePackages.yakuake
+
+    alacritty
+
+    haruna
+
+    libnotify
+    libinput
   ];
+
+  programs.firefox = {
+    enable = true;
+    package = pkgs.firefox-devedition;
+  };
+
+  programs.thunderbird.enable = true;
 }

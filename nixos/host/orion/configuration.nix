@@ -16,7 +16,7 @@
     ../../common/base.nix
     ../../common/user.nix
     ../../common/kde.nix
-    ../../common/media.nix
+    ../../common/sound.nix
     ../../common/network.nix
   ];
 
@@ -101,13 +101,6 @@
   # Enable touchpad support (enabled default in most desktopManager).
   services.libinput.enable = true;
 
-  programs.firefox = {
-    enable = true;
-    package = pkgs.firefox-devedition;
-  };
-
-  programs.thunderbird.enable = true;
-
   programs.firejail.enable = true;
 
   programs.gnupg.agent = {
@@ -117,21 +110,15 @@
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
-    # console
-    alacritty
-
     # development
     graalvmPackages.graalvm-ce # jdk
     vscodium
     biome
 
     # desktop
-    marktext
     onlyoffice-desktopeditors
-    libnotify
 
     # util
-    libinput
     dmidecode
     proxychains-ng
   ];
