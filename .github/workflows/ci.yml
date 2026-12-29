@@ -12,10 +12,9 @@ jobs:
 
       - uses: cachix/install-nix-action@v32
 
-      - run: nixos-rebuild --version
-
       - uses: oven-sh/setup-bun@v2
 
       - run: bun install --frozen-lockfile
 
-      - run: bun run check
+      - name: Dry Build
+        run: nix shell nixpkgs#nixos-rebuild --command bun run check
