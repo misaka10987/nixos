@@ -5,6 +5,8 @@
   ...
 }:
 {
+  system.stateVersion = "25.11";
+
   imports = [ ];
 
   boot.loader.systemd-boot.enable = true;

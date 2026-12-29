@@ -33,8 +33,6 @@
         system = "x86_64-linux";
 
         modules = [
-          ./state-version.nix
-
           ./host/orion/configuration.nix
 
           lanzaboote.nixosModules.lanzaboote
@@ -66,8 +64,6 @@
         system = "x86_64-linux";
 
         modules = [
-          ./state-version.nix
-
           nix-config
 
           ./host/pisces-nixos/configuration.nix

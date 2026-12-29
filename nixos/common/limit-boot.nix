@@ -9,6 +9,8 @@
   ...
 }:
 {
+  system.stateVersion = "25.11";
+
   imports = [ ];
 
   # to save /boot space

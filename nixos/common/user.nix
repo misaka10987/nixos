@@ -5,6 +5,8 @@
   ...
 }:
 {
+  system.stateVersion = "25.11";
+
   imports = [ ];
 
   # Define a user account. Don't forget to set a password with ‘passwd’.

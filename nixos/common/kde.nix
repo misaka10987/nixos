@@ -5,6 +5,8 @@
   ...
 }:
 {
+  system.stateVersion = "25.11";
+
   imports = [ ];
 
   # Enable the X11 windowing system.
