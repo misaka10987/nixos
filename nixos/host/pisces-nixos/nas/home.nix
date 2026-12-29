@@ -3,5 +3,7 @@
 {
   home.stateVersion = "25.11";
 
-  imports = [ ];
+  imports = [
+    ./sftpgo.nix
+  ];
 }
