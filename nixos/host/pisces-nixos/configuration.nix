@@ -18,6 +18,7 @@
     ../../common/sound.nix
     ./ssh.nix
     ./ddns.nix
+    ./acme.nix
     ./nas/configuration.nix
   ];
 
