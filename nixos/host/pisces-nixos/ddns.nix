@@ -17,7 +17,7 @@
 
     proxied = "false";
     ttl = 60;
-    updateCron = "@every 5m";
+    updateCron = "@every 1m";
     deleteOnStop = false;
   };
 }
