@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push: {}
+  pull_request: {}
+
+jobs:
+  dry-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: cachix/install-nix-action@v32
+
+      - run: nixos-rebuild --version
+
+      - uses: oven-sh/setup-bun@v2
+
+      - run: bun install --frozen-lockfile
+
+      - run: bun run check
