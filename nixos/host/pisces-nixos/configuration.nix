@@ -68,6 +68,17 @@
     "https://cache.nixos.org"
   ];
 
+  users.users.nas = {
+    isNormalUser = true;
+    description = "NAS Service User";
+
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHCIn3YN988UNnta8NregZYgj6yFbY9HS2pUxh63m+Cq misaka10987 2025-2030"
+    ];
+  };
+
+  home-manager.users.nas = ./nas.nix;
+
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;

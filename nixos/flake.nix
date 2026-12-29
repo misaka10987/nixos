@@ -1,10 +1,15 @@
 {
-  description = "A very basic flake";
+  description = "NixOS";
 
   inputs = {
-    #     nixpkgs.url = "git+https://mirrors.tuna.tsinghua.edu.cn/git/nixpkgs.git?ref=nixos-unstable&shallow=1";
+    # nixpkgs.url = "git+https://mirrors.tuna.tsinghua.edu.cn/git/nixpkgs.git?ref=nixos-unstable&shallow=1";
     # nixpkgs.url = "git+https://mirrors.nju.edu.cn/git/nixpkgs.git?ref=nixos-unstable&shallow=1";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.1.0";
@@ -13,9 +18,10 @@
   };
 
   outputs =
-    {
+    inputs@{
       self,
       nixpkgs,
+      home-manager,
       lanzaboote,
     }:
     let
@@ -26,6 +32,11 @@
         ];
 
         nixpkgs.config.allowUnfree = true;
+      };
+      hm-config = {
+        home-manager.useGlobalPkgs = true;
+        home-manager.useUserPackages = true;
+        home-manager.extraSpecialArgs = { inherit inputs; };
       };
     in
     {
@@ -64,7 +75,11 @@
         system = "x86_64-linux";
 
         modules = [
+          home-manager.nixosModules.home-manager
+
           nix-config
+
+          hm-config
 
           ./host/pisces-nixos/configuration.nix
         ];
