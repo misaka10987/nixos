@@ -16,6 +16,7 @@
     ../../common/network.nix
     ../../common/user.nix
     ../../common/sound.nix
+    ./ssh.nix
   ];
 
   networking.hostName = "pisces-nixos"; # Define your hostname.
