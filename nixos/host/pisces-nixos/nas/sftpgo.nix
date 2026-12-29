@@ -11,7 +11,7 @@ in
   systemd.user.services.sftpgo = {
     Unit = {
       Description = "SFTPGo File Server";
-      ConditionPathIsMountPoint = dataDir;
+      # ConditionPathIsMountPoint = dataDir;
     };
 
     Service = {
@@ -37,6 +37,11 @@ in
         "SFTPGO_HTTPD__BINDINGS__0__PORT=8080"
         "SFTPGO_WEBDAVD__BINDINGS__0__PORT=8081"
         "SFTPGO_FTPD__BINDINGS__0__PORT=0"
+
+        "SFTPGO_HTTPD__TEMPLATES_PATH=${pkgs.sftpgo}/share/sftpgo/templates"
+        "SFTPGO_HTTPD__STATIC_FILES_PATH=${pkgs.sftpgo}/share/sftpgo/static"
+        "SFTPGO_HTTPD__OPENAPI_PATH=${pkgs.sftpgo}/share/sftpgo/openapi"
+        "SFTPGO_SMTP__TEMPLATES_PATH=${pkgs.sftpgo}/share/sftpgo/templates"
       ];
 
       Restart = "on-failure";
