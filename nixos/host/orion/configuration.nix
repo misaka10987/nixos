@@ -9,27 +9,22 @@
   ...
 }:
 {
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-  # nix.settings.substituters = [ "https://mirror.nju.edu.cn/nix-channels/store" ];
-  nixpkgs.config.allowUnfree = true;
-
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
+    ../../common/boot.nix
+    ../../common/base.nix
+    ../../common/user.nix
+    ../../common/kde.nix
+    ../../common/media.nix
+    ../../common/network.nix
   ];
 
-  # Use the systemd-boot EFI boot loader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
+  # enable sysrq keyboard shortcuts
+  boot.kernel.sysctl."kernel.sysrq" = 1;
 
   # to save /boot space
   boot.loader.systemd-boot.configurationLimit = 5;
-
-  # Use latest kernel.
-  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # enable FRED
   boot.kernelParams = [
@@ -111,11 +106,6 @@
     package = pkgs.firefox-devedition;
   };
 
-  programs.git = {
-    enable = true;
-    lfs.enable = true;
-  };
-
   programs.thunderbird.enable = true;
 
   programs.firejail.enable = true;
@@ -129,17 +119,9 @@
   environment.systemPackages = with pkgs; [
     # console
     alacritty
-    nushell
-    carapace
-    starship
 
     # development
-    gitui
-    llvmPackages_22.clangUseLLVM
     graalvmPackages.graalvm-ce # jdk
-    cargo
-    bun
-    uv
     vscodium
     biome
 
@@ -149,15 +131,9 @@
     libnotify
 
     # util
-    wget
     libinput
     dmidecode
-    openssl
     proxychains-ng
-    fastfetch
-    bottom
-    bat
-    systemctl-tui
   ];
 
   # Some programs need SUID wrappers, can be configured further or are

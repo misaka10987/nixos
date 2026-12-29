@@ -33,8 +33,6 @@
         system = "x86_64-linux";
 
         modules = [
-          ./host/orion/configuration.nix
-
           lanzaboote.nixosModules.lanzaboote
 
           ({ pkgs, lib, ... }: {
@@ -56,7 +54,9 @@
             };
           })
 
-          ./common/configuration.nix
+          nix-config
+
+          ./host/orion/configuration.nix
         ];
       };
 
