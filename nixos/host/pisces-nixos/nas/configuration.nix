@@ -10,6 +10,8 @@
 
   imports = [ ];
 
+  virtualisation.podman.enable = true;
+
   users.users.nas = {
     isNormalUser = true;
     description = "NAS Service User";
@@ -24,6 +26,7 @@
   home-manager.users.nas = ./home.nix;
 
   networking.firewall.allowedTCPPorts = [
+    10445
     13022
     18080
     18081

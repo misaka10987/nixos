@@ -5,6 +5,7 @@
 
   imports = [
     ./sftpgo.nix
+    ./samba.nix
     ./caddy.nix
     ./cf-tunnel.nix
   ];

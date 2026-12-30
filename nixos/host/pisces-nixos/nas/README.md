@@ -1,4 +1,4 @@
-# SFTPGo 用户与目录
+# SFTPGo 与 Samba 用户与目录
 
 ## 数据格式
 
@@ -36,17 +36,17 @@
 | test-group | /test-group | 两位组员         |
 | public     | /public     | 所有由此配置初始化的用户 |
 
-每人的根目录是自己的家目录。共享目录通过虚拟挂载呈现，会遮住家目录里的同名内容。组仅用于生成挂载列表，不创建 SFTPGo 原生组或 Unix 账户。服务以同一宿主用户运行，隔离由 SFTPGo 执行。当前根权限为 `*`，包含普通读写以外的文件操作。
+每人的根目录是自己的家目录。共享目录通过虚拟挂载呈现，会遮住家目录里的同名内容。组仅用于生成挂载列表，不创建 SFTPGo 原生组。服务以同一宿主用户运行，隔离由 SFTPGo 执行。当前根权限为 `*`，包含普通读写以外的文件操作。
 
-## 启动与更新
+## SFTPGo 启动与更新
 
 Home Manager 在 `~/server/sftpgo` 部署指向 Nix Store 的两个链接。服务配置是 `sftpgo.json`，初始用户与共享目录是 `users.json`。运行时状态保存在 `sftpgo.db`。
 
 启动使用 `--loaddata-mode 1`，只添加缺失的对象。新账户初始没有密码，示例中也没有公钥。请在 WebAdmin 为两人设置密码。普通重启保留密码。
 
-修改声明后先执行 `home-manager switch`。若服务未重启，可执行 `systemctl --user restart sftpgo.service`。已有账户的组、挂载和公钥不会随导入更新。删除声明也不会撤销已有访问权。单独撤权请直接在 WebAdmin 修改账户。仍在声明中的账户被手动删除后，下次启动会重新创建。
+修改声明后先重新部署 NixOS。若服务未重启，可执行 `systemctl --user restart sftpgo.service`。已有账户的组、挂载和公钥不会随导入更新。删除声明也不会撤销已有访问权。单独撤权请直接在 WebAdmin 修改账户。仍在声明中的账户被手动删除后，下次启动会重新创建。
 
-## 手动重置
+## SFTPGo 手动重置
 
 仅用于上述 SQLite 布局。先应用最新声明，确认配置已生效，并将 WebAdmin 访问限制在可信环境。用运行服务的用户执行 `bash ./reset-sftpgo.sh`，无需 sudo。输入 `RESET` 后，脚本停止用户服务，将数据库及其附属文件移入状态目录下独立的 `backup.*` 目录，再启动服务。
 
@@ -55,3 +55,35 @@ Home Manager 在 `~/server/sftpgo` 部署指向 Nix Store 的两个链接。服�
 重启后立即通过 WebAdmin 重建管理员，核对用户和挂载，重新设置密码。已有文件需要重新扫描配额。服务运行不代表所有对象导入成功，可用 `journalctl --user -u sftpgo.service -n 100` 检查日志。
 
 备份含敏感信息，请妥善保管。如需回退，先停止服务，将当前数据库及同名前缀的 WAL、SHM 和 journal 文件另行移走，再将同一次备份中的全部数据库文件一起移回状态目录，最后启动服务。脚本不会自动回滚。
+
+## Samba
+
+Home Manager 以 `nas` 运行 rootless Podman 用户服务。NixOS 启用 Podman 并开放
+TCP 10445，不在宿主机创建 SMB 登录账户。镜像由 Nix 构建，启动时按需导入。
+用户名最多 31 个字符，不能使用 `root`、`nobody`。用户名和组名均不能使用
+`global`、`homes`、`printers`。
+
+首次部署在仓库的 `nixos/` 下运行 `sudo nixos-rebuild switch --flake .#pisces-nixos`。
+确认 `~/server/data` 已挂载且可写。以下命令均以 `nas` 登录执行，无需 sudo。
+
+```sh
+systemctl --user status samba.service
+podman exec nas-samba testparm -s
+podman exec -it nas-samba smbpasswd -a test-alice
+podman exec -it nas-samba smbpasswd -a test-bob
+```
+
+用支持自定义端口的客户端连接，如
+`smbclient -p 10445 //pisces-nixos/public -U test-alice`。
+普通 Windows UNC 路径默认使用 445，需使用支持指定端口的客户端或映射命令。
+Samba 仅允许本机及 RFC 1918 私网 IPv4 来源。个人共享与用户名同名，组共享与组名同名，
+空组不发布。容器内通过认证后以 UID 0 读写，映射到宿主机的 `nas`。
+SMB 不跟随符号链接，写入不会更新 SFTPGo 配额统计。
+
+SMB 密码独立于 SFTPGo，数据库保存在 `~/server/samba`，请妥善备份。
+此前宿主机 Samba 的密码不会自动迁移。改密用
+`podman exec -it nas-samba smbpasswd test-alice`。删除声明前用
+`podman exec nas-samba smbpasswd -x test-alice` 清除凭据，避免复用用户名时旧密码仍有效。
+修改 `users.nix` 后重新部署 NixOS，执行 `systemctl --user restart samba.service`
+使新名单生效并断开旧会话。已有 SFTPGo 账户仍需在 WebAdmin 单独更新或撤权。
+日志可用 `journalctl --user -u samba.service -n 100` 查看。
