@@ -74,9 +74,11 @@ podman exec nas-samba testparm -s
 ```
 
 用支持自定义端口的客户端连接，如
-`smbclient -p 10445 //pisces-nixos/public -U test-alice`。
+`smbclient --client-protection=encrypt -p 10445 //pisces-nixos/public -U test-alice`。
 普通 Windows UNC 路径默认使用 445，需使用支持指定端口的客户端或映射命令。
-Samba 仅允许本机及 RFC 1918 私网 IPv4 来源。个人共享与用户名同名，组共享与组名同名，
+所有共享均要求 SMB 3.0 或更高版本并强制加密。允许所有 IPv6 来源（含公网），
+IPv4 限于本机及 RFC 1918 私网。公网访问还需路由器允许入站 TCP 10445。
+个人共享与用户名同名，组共享与组名同名，
 空组不发布。容器内通过认证后以 UID 0 读写，映射到宿主机的 `nas`。
 SMB 不跟随符号链接，写入不会更新 SFTPGo 配额统计。
 

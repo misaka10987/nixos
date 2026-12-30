@@ -29,7 +29,8 @@ let
       [global]
         server role = standalone server
         netbios name = PISCES-NAS
-        server min protocol = SMB2_02
+        server min protocol = SMB3_00
+        server smb encrypt = required
         smb ports = 445
         disable netbios = yes
         map to guest = Never
@@ -37,7 +38,7 @@ let
         load printers = no
         printing = bsd
         printcap name = /dev/null
-        hosts allow = 127.0.0.1 ::1 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16
+        hosts allow = 127.0.0.1 ::/0 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16
         hosts deny = ALL
         state directory = /var/lib/samba
         private dir = /var/lib/samba/private
