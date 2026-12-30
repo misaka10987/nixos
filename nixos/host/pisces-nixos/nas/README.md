@@ -98,3 +98,26 @@ Samba 数据库保存在 `~/server/samba`，请妥善备份。删除声明前用
 修改 `users.nix` 后重新部署 NixOS，执行 `systemctl --user restart samba.service`
 使新名单生效并断开旧会话。已有 SFTPGo 账户仍需在 WebAdmin 单独更新或撤权。
 日志可用 `journalctl --user -u samba.service -n 100` 查看。
+
+## SMB 登录失败自动封禁
+
+Samba 将认证失败事件（4625）以 JSON 写入用户服务日志。宿主机 Fail2ban 的
+`nas-samba` 规则按来源 IPv6 地址计数，10 分钟内累计失败 5 次，封禁该地址
+访问 TCP 10445 一小时。IPv4 和回环地址不计入。更换 IPv6 地址会重新计数。
+封禁由宿主机防火墙执行，容器不需要网络管理权限。
+
+应用 NixOS 配置后，以 `nas` 执行 `systemctl --user restart samba.service`。
+从另一台使用 IPv6 的设备输入一次错误密码，再在宿主机管理员终端检查：
+
+```sh
+sudo journalctl _SYSTEMD_USER_UNIT=samba.service SYSLOG_IDENTIFIER=nas-samba-audit -n 20 -o cat
+sudo fail2ban-client status nas-samba
+```
+
+确认 `remoteAddress` 中的 IPv6 是客户端真实地址（最后一个冒号后是端口），
+并检查失败计数是否增加。客户端可能自动重试，一次输入可能产生多条失败记录。
+若误封，使用实际地址替换示例地址手动解封：
+
+```sh
+sudo fail2ban-client set nas-samba unbanip 2001:db8::42
+```

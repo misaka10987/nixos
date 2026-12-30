@@ -43,6 +43,7 @@ let
         state directory = /var/lib/samba
         private dir = /var/lib/samba/private
         passdb backend = tdbsam
+        log level = 1 auth_json_audit:2
         log file = /dev/stderr
         max log size = 0
     ''
@@ -113,6 +114,7 @@ assert lib.all (name: builtins.stringLength name <= 31) usernames;
     Unit.Description = "NAS Samba (rootless Podman)";
     Service = {
       UMask = "0077";
+      SyslogIdentifier = "nas-samba-audit";
       ExecStartPre = "${prepare}";
       ExecStart = lib.escapeShellArgs [
         podman

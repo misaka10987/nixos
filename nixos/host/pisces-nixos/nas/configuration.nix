@@ -12,6 +12,28 @@
 
   virtualisation.podman.enable = true;
 
+  # Apply bans on the host, before pasta forwards TCP to the rootless container.
+  services.fail2ban = {
+    enable = true;
+    jails.sshd.enabled = false;
+    jails.nas-samba = {
+      filter.Definition = {
+        journalmatch = "_SYSTEMD_USER_UNIT=samba.service SYSLOG_IDENTIFIER=nas-samba-audit";
+        # Samba event 4625 is a failed logon. Match the server-reported address
+        # before any client-controlled names. The last colon separates the port.
+        failregex = ''^\S+ nas-samba-audit\[\d+\]:\s*\{"timestamp": "[^"]+", "type": "Authentication", "Authentication": \{"version": \{[^}]+\}, "eventId": 4625, [^}]*?"remoteAddress": "ipv6:<IP6>:\d+"'';
+      };
+      settings = {
+        port = "10445";
+        protocol = "tcp";
+        usedns = "no";
+        maxretry = 5;
+        findtime = "10m";
+        bantime = "1h";
+      };
+    };
+  };
+
   users.users.nas = {
     isNormalUser = true;
     description = "NAS Service User";
