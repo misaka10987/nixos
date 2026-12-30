@@ -114,7 +114,8 @@ assert lib.all (name: builtins.stringLength name <= 31) usernames;
     Unit.Description = "NAS Samba (rootless Podman)";
     Service = {
       UMask = "0077";
-      SyslogIdentifier = "nas-samba-audit";
+      # The suffix supplies Fail2ban's IPv6 prefix length.
+      SyslogIdentifier = "nas-samba-audit-64";
       ExecStartPre = "${prepare}";
       ExecStart = lib.escapeShellArgs [
         podman

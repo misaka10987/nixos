@@ -75,7 +75,10 @@ podman exec nas-samba testparm -s
 
 用支持自定义端口的客户端连接，如
 `smbclient --client-protection=encrypt -p 10445 //pisces-nixos/public -U test-alice`。
-普通 Windows UNC 路径默认使用 445，需使用支持指定端口的客户端或映射命令。
+来自 IPv4 私网（RFC 1918）、IPv6 ULA 和 IPv6 链路本地地址的连接，
+若目标是 NAS 本机的 TCP 445，防火墙会将其重定向至 10445。
+Windows 局域网客户端可直接使用 `\\192.168.1.100\public`（替换为 NAS 的私网地址）。
+若客户端使用全球单播 IPv6 地址，即使在同一局域网，也需指定 10445 或改用私网地址。
 所有共享均要求 SMB 3.0 或更高版本并强制加密。允许所有 IPv6 来源（含公网），
 IPv4 限于本机及 RFC 1918 私网。公网访问还需路由器允许入站 TCP 10445。
 个人共享与用户名同名，组共享与组名同名，
@@ -102,22 +105,23 @@ Samba 数据库保存在 `~/server/samba`，请妥善备份。删除声明前用
 ## SMB 登录失败自动封禁
 
 Samba 将认证失败事件（4625）以 JSON 写入用户服务日志。宿主机 Fail2ban 的
-`nas-samba` 规则按来源 IPv6 地址计数，10 分钟内累计失败 5 次，封禁该地址
-访问 TCP 10445 一小时。IPv4 和回环地址不计入。更换 IPv6 地址会重新计数。
+`nas-samba` 规则按来源 IPv6 `/64` 网段计数，10 分钟内累计失败 5 次，封禁整个网段
+访问 TCP 10445 一小时（含从 445 重定向的连接）。IPv4 和回环地址不计入。
+同一网段内更换地址不会重置计数，其他设备也可能受到影响。
 封禁由宿主机防火墙执行，容器不需要网络管理权限。
 
 应用 NixOS 配置后，以 `nas` 执行 `systemctl --user restart samba.service`。
 从另一台使用 IPv6 的设备输入一次错误密码，再在宿主机管理员终端检查：
 
 ```sh
-sudo journalctl _SYSTEMD_USER_UNIT=samba.service SYSLOG_IDENTIFIER=nas-samba-audit -n 20 -o cat
+sudo journalctl _SYSTEMD_USER_UNIT=samba.service SYSLOG_IDENTIFIER=nas-samba-audit-64 -n 20 -o cat
 sudo fail2ban-client status nas-samba
 ```
 
 确认 `remoteAddress` 中的 IPv6 是客户端真实地址（最后一个冒号后是端口），
 并检查失败计数是否增加。客户端可能自动重试，一次输入可能产生多条失败记录。
-若误封，使用实际地址替换示例地址手动解封：
+若误封，使用实际网段替换示例网段手动解封：
 
 ```sh
-sudo fail2ban-client set nas-samba unbanip 2001:db8::42
+sudo fail2ban-client set nas-samba unbanip 2001:db8::/64
 ```
