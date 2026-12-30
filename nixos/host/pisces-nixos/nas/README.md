@@ -21,7 +21,7 @@
 ```
 
 - `groups` 是组名列表，省略时为空。每个组必须已声明，组名不要重复。
-- 可选的 `sshPublicKeys` 是 OpenSSH 公钥字符串列表，默认为空。密码由管理员在 WebAdmin 设置。
+- 可选的 `sshPublicKeys` 是 OpenSSH 公钥字符串列表，默认为空。统一改密见下文。
 - `quotaBytes` 预留给个人目录或整个组目录，单位为字节，`null` 表示不限。当前不下发任何上限，仍保留用量统计。
 - 用户名和组名须匹配 `[a-z_][a-z0-9_-]*`，不能重名，也不能使用 `public`。
 
@@ -42,7 +42,7 @@
 
 Home Manager 在 `~/server/sftpgo` 部署指向 Nix Store 的两个链接。服务配置是 `sftpgo.json`，初始用户与共享目录是 `users.json`。运行时状态保存在 `sftpgo.db`。
 
-启动使用 `--loaddata-mode 1`，只添加缺失的对象。新账户初始没有密码，示例中也没有公钥。请在 WebAdmin 为两人设置密码。普通重启保留密码。
+启动使用 `--loaddata-mode 1`，只添加缺失的对象。新账户初始没有密码，示例中也没有公钥。请先在 WebAdmin 创建管理员，再使用下文的统一改密命令。普通重启保留密码。
 
 修改声明后先重新部署 NixOS。若服务未重启，可执行 `systemctl --user restart sftpgo.service`。已有账户的组、挂载和公钥不会随导入更新。删除声明也不会撤销已有访问权。单独撤权请直接在 WebAdmin 修改账户。仍在声明中的账户被手动删除后，下次启动会重新创建。
 
@@ -69,8 +69,8 @@ TCP 10445，不在宿主机创建 SMB 登录账户。镜像由 Nix 构建，启�
 ```sh
 systemctl --user status samba.service
 podman exec nas-samba testparm -s
-podman exec -it nas-samba smbpasswd -a test-alice
-podman exec -it nas-samba smbpasswd -a test-bob
+~/server/nas-passwd test-alice
+~/server/nas-passwd test-bob
 ```
 
 用支持自定义端口的客户端连接，如
@@ -80,9 +80,18 @@ Samba 仅允许本机及 RFC 1918 私网 IPv4 来源。个人共享与用户名�
 空组不发布。容器内通过认证后以 UID 0 读写，映射到宿主机的 `nas`。
 SMB 不跟随符号链接，写入不会更新 SFTPGo 配额统计。
 
-SMB 密码独立于 SFTPGo，数据库保存在 `~/server/samba`，请妥善备份。
-此前宿主机 Samba 的密码不会自动迁移。改密用
-`podman exec -it nas-samba smbpasswd test-alice`。删除声明前用
+## 统一改密
+
+首次设密和后续改密都用 `~/server/nas-passwd <用户名>`。以 `nas` 登录终端，
+依次输入有查看和修改用户权限的 SFTPGo 管理员用户名、管理员密码和两次新密码。
+脚本使用本机 8080 端口的管理 API，需要管理员允许密码登录，暂不支持二次验证。
+新密码最长 72 字节。脚本不保存明文密码。
+
+两套数据库分别保存密码。脚本先读取并更新 SFTPGo 用户，再通过标准输入调用
+容器里的 `smbpasswd`。改密期间请勿同时编辑该用户。若第二步失败或请求超时，
+修复服务后用同一新密码重试。单独在 WebAdmin 或客户端改密不会自动同步。
+
+Samba 数据库保存在 `~/server/samba`，请妥善备份。删除声明前用
 `podman exec nas-samba smbpasswd -x test-alice` 清除凭据，避免复用用户名时旧密码仍有效。
 修改 `users.nix` 后重新部署 NixOS，执行 `systemctl --user restart samba.service`
 使新名单生效并断开旧会话。已有 SFTPGo 账户仍需在 WebAdmin 单独更新或撤权。
