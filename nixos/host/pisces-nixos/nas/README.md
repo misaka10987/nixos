@@ -1,0 +1,57 @@
+# SFTPGo 用户与目录
+
+## 数据格式
+
+将 `users.nix` 与 Home Manager 模块放在同一目录。用户名和组名分别作为两个属性集的键，成员关系只在用户侧维护。
+
+```nix
+{
+  users = {
+    test-alice = {
+      groups = [ "test-group" ];
+      quotaBytes = null;
+    };
+    test-bob = {
+      groups = [ "test-group" ];
+      quotaBytes = null;
+    };
+  };
+  groups.test-group.quotaBytes = null;
+}
+```
+
+- `groups` 是组名列表，省略时为空。每个组必须已声明，组名不要重复。
+- 可选的 `sshPublicKeys` 是 OpenSSH 公钥字符串列表，默认为空。密码由管理员在 WebAdmin 设置。
+- `quotaBytes` 预留给个人目录或整个组目录，单位为字节，`null` 表示不限。当前不下发任何上限，仍保留用量统计。
+- 用户名和组名须匹配 `[a-z_][a-z0-9_-]*`，不能重名，也不能使用 `public`。
+
+## 目录与权限
+
+实际数据位于 `~/server/data`。启动前检查该目录可写，再创建缺少的子目录。若使用外部磁盘，请先确认已挂载，可写检查不能判断挂载状态。
+
+| 物理子目录      | 登录后路径       | 可读写用户        |
+| ---------- | ----------- | ------------ |
+| test-alice | /           | test-alice   |
+| test-bob   | /           | test-bob     |
+| test-group | /test-group | 两位组员         |
+| public     | /public     | 所有由此配置初始化的用户 |
+
+每人的根目录是自己的家目录。共享目录通过虚拟挂载呈现，会遮住家目录里的同名内容。组仅用于生成挂载列表，不创建 SFTPGo 原生组或 Unix 账户。服务以同一宿主用户运行，隔离由 SFTPGo 执行。当前根权限为 `*`，包含普通读写以外的文件操作。
+
+## 启动与更新
+
+Home Manager 在 `~/server/sftpgo` 部署指向 Nix Store 的两个链接。服务配置是 `sftpgo.json`，初始用户与共享目录是 `users.json`。运行时状态保存在 `sftpgo.db`。
+
+启动使用 `--loaddata-mode 1`，只添加缺失的对象。新账户初始没有密码，示例中也没有公钥。请在 WebAdmin 为两人设置密码。普通重启保留密码。
+
+修改声明后先执行 `home-manager switch`。若服务未重启，可执行 `systemctl --user restart sftpgo.service`。已有账户的组、挂载和公钥不会随导入更新。删除声明也不会撤销已有访问权。单独撤权请直接在 WebAdmin 修改账户。仍在声明中的账户被手动删除后，下次启动会重新创建。
+
+## 手动重置
+
+仅用于上述 SQLite 布局。先应用最新声明，确认配置已生效，并将 WebAdmin 访问限制在可信环境。用运行服务的用户执行 `bash ./reset-sftpgo.sh`，无需 sudo。输入 `RESET` 后，脚本停止用户服务，将数据库及其附属文件移入状态目录下独立的 `backup.*` 目录，再启动服务。
+
+**整个数据库都会重建**，包括管理员、用户密码、手动授权、分享链接和配额统计。数据文件、SSH 主机密钥和 JSON 配置保留。旧目录不会清理，重新使用用户名或组名之前应检查遗留文件。
+
+重启后立即通过 WebAdmin 重建管理员，核对用户和挂载，重新设置密码。已有文件需要重新扫描配额。服务运行不代表所有对象导入成功，可用 `journalctl --user -u sftpgo.service -n 100` 检查日志。
+
+备份含敏感信息，请妥善保管。如需回退，先停止服务，将当前数据库及同名前缀的 WAL、SHM 和 journal 文件另行移走，再将同一次备份中的全部数据库文件一起移回状态目录，最后启动服务。脚本不会自动回滚。
