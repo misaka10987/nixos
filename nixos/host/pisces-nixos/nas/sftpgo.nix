@@ -101,7 +101,7 @@ assert lib.intersectLists usernames groupnames == [ ];
 assert !(builtins.elem "public" (usernames ++ groupnames));
 
 # Validate directory names.
-assert lib.all (name: builtins.match "[a-z_][a-z0-9_-]*" name != null) (usernames ++ groupnames);
+assert lib.all (name: builtins.match "[a-z_][a-z0-9_.-]*" name != null) (usernames ++ groupnames);
 
 # All referenced groups must exist.
 assert lib.all (user: lib.all (group: builtins.hasAttr group groups) (user.groups or [ ])) (
