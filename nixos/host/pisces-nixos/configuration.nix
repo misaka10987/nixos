@@ -22,6 +22,7 @@
     ./mdns.nix
     ./ddns.nix
     ./acme.nix
+    ./storage.nix
     ./nas/configuration.nix
   ];
 
