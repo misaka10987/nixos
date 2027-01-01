@@ -124,6 +124,8 @@ assert lib.all (user: lib.all (group: builtins.hasAttr group groups) (user.group
       source = ./reset-sftpgo.sh;
       executable = true;
     };
+
+    "${data-dir}".source = config.lib.file.mkOutOfStoreSymlink "/mnt/data/nas/data";
   };
 
   systemd.user.services.sftpgo = {
@@ -137,10 +139,6 @@ assert lib.all (user: lib.all (group: builtins.hasAttr group groups) (user.group
       WorkingDirectory = state-dir;
 
       ExecStartPre = [
-        "${pkgs.runtimeShell} -c 'test \"${data-dir}\" -ef /mnt/data/nas/data || ${pkgs.coreutils}/bin/ln -sT /mnt/data/nas/data \"${data-dir}\"'"
-
-        "${pkgs.coreutils}/bin/test -w ${data-dir}"
-
         "${pkgs.coreutils}/bin/mkdir -p ${
           lib.escapeShellArgs (map (name: "${data-dir}/${name}") directories)
         }"
