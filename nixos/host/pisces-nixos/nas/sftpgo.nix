@@ -137,6 +137,8 @@ assert lib.all (user: lib.all (group: builtins.hasAttr group groups) (user.group
       WorkingDirectory = state-dir;
 
       ExecStartPre = [
+        "${pkgs.coreutils}/bin/ln -s /mnt/data/nas/data -t ${HOME}/server || true"
+
         "${pkgs.coreutils}/bin/test -w ${data-dir}"
 
         "${pkgs.coreutils}/bin/mkdir -p ${
