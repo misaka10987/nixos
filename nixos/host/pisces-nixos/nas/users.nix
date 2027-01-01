@@ -20,7 +20,14 @@ in
       quotaBytes = null;
     };
 
-    "jiankun.su" = fromGrp "su.family";
+    "jiankun.su" = {
+      groups = [ "su.family" ];
+      quotaBytes = null;
+      sshPublicKeys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHCIn3YN988UNnta8NregZYgj6yFbY9HS2pUxh63m+Cq misaka10987 2025-2030"
+      ];
+    };
+
     "yongkang.su" = fromGrp "su.family";
     "suying.lu" = fromGrp "su.family";
     "xiang.xiang" = fromGrp "xiang.family";
