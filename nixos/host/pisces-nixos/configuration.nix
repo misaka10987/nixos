@@ -13,7 +13,7 @@
     ../../common/base.nix
     ../../common/kde.nix
     ../../common/develop.nix
-    ../../common/network.nix
+    # ../../common/network.nix
     ../../common/user.nix
     ../../common/sound.nix
     ./awake.nix
@@ -72,6 +72,18 @@
     "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
     "https://cache.nixos.org"
   ];
+
+  programs.clash-verge = {
+    enable = true;
+
+    group = "wheel";
+
+    tunMode = false;
+
+    autoStart = false;
+
+    serviceMode = false;
+  };
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
