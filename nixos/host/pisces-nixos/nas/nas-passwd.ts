@@ -35,7 +35,7 @@ async function request(path: string, authorization: string, body?: object) {
 
 async function main() {
   const username = Bun.argv[2];
-  if (Bun.argv.length !== 3 || !username || !/^[a-z_][a-z0-9_-]*$/.test(username)) {
+  if (Bun.argv.length !== 3 || !username || !/^[a-z_][a-z0-9_.-]*$/.test(username)) {
     throw new Error("用法：~/server/nas-passwd <用户名>");
   }
   if (!process.stdin.isTTY) throw new Error("请在交互式终端运行。");
