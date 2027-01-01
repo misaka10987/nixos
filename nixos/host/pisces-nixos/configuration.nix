@@ -17,6 +17,7 @@
     ../../common/user.nix
     ../../common/sound.nix
     ./ssh.nix
+    ./mdns.nix
     ./ddns.nix
     ./acme.nix
     ./nas/configuration.nix
