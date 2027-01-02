@@ -17,6 +17,7 @@
     ../../common/user.nix
     ../../common/sound.nix
     ./awake.nix
+    ./reboot.nix
     ./wifi.nix
     ./ssh.nix
     ./mdns.nix
